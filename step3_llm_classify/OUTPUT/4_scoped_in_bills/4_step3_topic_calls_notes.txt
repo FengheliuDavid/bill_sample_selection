@@ -1,0 +1,68 @@
+STEP 3 TOPIC CALLS - reading notes written by Claude (AI assistant), completed 2026-09-30
+Claude read the CRS summary of each of the 927 agreed-but-never-flagged bills (8 batches of ~116,
+sorted by title so reintroductions sit together) and assigned healthcare-related or
+pension-related; everything else is none-related. Result: 92 healthcare-related, 60 pension-related,
+775 none-related.
+
+The authoritative bill lists are claude_healthcare / claude_pension in 4_compile_scoped_in_bills.R.
+This file keeps only the reasoning behind the close calls, by batch; it does not repeat the lists.
+
+--- batch 1 ---
+s1970-108 / s329-109 Bankruptcy Fairness Act = wage-claim priority is the main provision (retiree
+insurance secondary) -> none. Patriot / Eagle employer credits -> none. Breastfeeding Promotion ->
+none (team precedent). Child-labor CARE Acts -> none. s468-113 miners' CARE Act -> pension (main
+provision funds the UMWA pension plan).
+
+--- batch 2 ---
+hr4590-109 / hr5664-107 Employee Retirement Preservation Act = employer stock held in pension plans
+in bankruptcy -> pension. (hr4579-109, coded healthcare in folders 2-3, shares the short title but is
+a different bill - a mental-health-parity extension - so there is no conflict.) Employee Benefits
+(Eligibility) Protection Acts 2000-2007 = misclassification used to exclude workers from
+pension/welfare plans -> pension. Corporate Freeloader / Responsibility Fee (low-wage employer tax)
+-> none. hr3796-110 WARN notice + COBRA information -> none (WARN notice is the main provision).
+
+--- batch 3 ---
+No healthcare or pension bills: Fair Pay, Fair Playing Field, Fair Minimum Wage, FMLA family,
+Family Leave Insurance, comp-time, Federal Living Wage, Forewarn (WARN; COBRA information only),
+Future Logging, GAP, Garment, Giving Workers a Fair Shot, Grandparent leave, Guaranteed Paid Vacation.
+
+--- batch 4 ---
+Health Care Incentive Act (hr32-110 hr42-112 hr4505-109 hr77-111) = lets employers count health
+benefits toward a higher minimum wage; the operative rule is the minimum wage -> none. Healthy
+Families (paid sick leave) -> none. hr5158-114 Make America Competitive (tax rate conditioned on
+benefits and pay raises, like Patriot / Eagle) -> none. H-1B / H-2B / L-1, living wage, military
+leave, training credits -> none.
+
+--- batch 5 ---
+hr675-113 Part-Time Worker Bill of Rights = extending the employer health mandate to part-timers
+leads (plus FMLA, pension rules) -> healthcare. hr515-107 ERISA nondiscrimination in benefits for
+employees' designated associates (domestic partners; mainly health coverage) -> healthcare
+(judgment call). Older Worker Opportunity Act family = credit for older workers in flexible work at
+employers that keep health (and retirement) benefits; s1826-109 also extends COBRA -> healthcare,
+matching the healthcare topic of reintroduction s150-112 (judgment call). Patriot Corporations /
+Employer acts (bundle of wage, health, retirement, sick-leave conditions for a credit or contract
+preference) -> none. Paid sick / vacation, Paycheck Fairness, Payroll Fraud, Parental Bereavement,
+Pay Stub -> none.
+
+--- batch 6 ---
+Protecting Employees and Retirees in Business Bankruptcies Act family (hr100-113 hr138-115
+hr3652-110 hr4677-111 hr6117-112 hr97-114 s1156-114 s2092-110 s2589-113 s3033-111 s3381-112) =
+wage-claim priority leads, plus severance, executive pay, 401(k) stock claims, retiree benefits ->
+none (judgment call, same rule as Bankruptcy Fairness). hr3808-108 wage / WARN claim priority ->
+none. hr1691-107 Service Contract Health Security = parent company must keep providing retiree
+health care -> healthcare. Pregnant Workers Fairness, SAFE Act leave, Schedules That Work, RAISE,
+Raise the Wage, overtime-rule bills -> none.
+
+--- batch 7 ---
+Strong Families (paid-leave credit), Supporting Working Moms, TIME Act, Time Off to Vote, USERRA /
+Servicemembers Access to Justice, H-2A wage bills, FLSA exemption bills -> none. hr6422-109
+living-wage formula mentions healthcare costs but is a minimum-wage bill -> none.
+
+--- batch 8 ---
+hr2175-110 Jockeys' Insurance Fairness = health and injury insurance for jockeys -> healthcare.
+hr6467-114 Use It or Choose It = portability of health-care-related benefits (plus workers comp, life
+insurance, leave) -> healthcare (judgment call). hr4028-108 no contracting advantage for dropping
+employer health insurance -> healthcare. hr324-110 Working Families Wage and Access to Health Care =
+minimum wage increase + a full association-health-plan title -> none (substantial wage content;
+judgment call). hr239-110 WAGE Act (lower minimum wage if the employer gives health/child care) ->
+none. Uniformed Services Differential Pay, Workflex, Working Families Flexibility, Wage Theft -> none.

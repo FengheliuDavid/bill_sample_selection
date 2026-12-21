@@ -1,0 +1,48 @@
+API Cost Summary — All Runs
+=====================================
+
+Run 1: compare_bills_07_31.py
+  Time: 2026-07-31 10:04:21
+  GPT-4o:        $1.33  (est.)
+  Claude Sonnet: $1.63  (est.)
+  TOTAL:         $2.96  (est.)
+
+Run 2: compare_206bills_07_31_step2.py
+  Time: 2026-07-31 11:51:24
+  GPT-4o:        $1.23
+  Claude Sonnet: $1.76
+  Claude Opus:   $8.22
+  TOTAL:         $11.21
+
+Run 3: compare_206bills_07_31_step2b.py
+  Time: 2026-07-31 13:46:30
+  GPT-4o:        $1.20
+  Claude Sonnet: $1.71
+  Claude Opus:   $7.87
+  TOTAL:         $10.78
+
+Run 4: compare_bills_07_31_3model.py
+  Time: 2026-07-31 16:15:15
+  GPT-4o:        $1.03
+  Claude Sonnet: $1.43
+  Claude Opus:   $7.06
+  TOTAL:         $9.53
+
+Run 5: compare_full_sample_bills_08_10_4o_opus.py
+  Time: 2026-08-14 21:29:22
+  Input pool:    2529 Qwen-flagged bills (full sample)
+  GPT-4o:        $8.0884
+  Claude Opus:   $55.0723
+  TOTAL:         $63.1606
+
+  Re-run 5a: 54 Opus API-error bills
+    Completed: 2026-08-16 14:24:20
+    Fixed:     40 / 54
+    Opus cost: $3.5550
+
+  Re-run 5b: 14 remaining Opus API-error bills
+    Completed: 2026-08-16 16:51:07
+    Fixed:     14 / 14
+    Opus cost: $1.7847
+
+GRAND TOTAL: $102.96

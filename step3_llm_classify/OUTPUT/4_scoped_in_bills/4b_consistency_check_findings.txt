@@ -1,0 +1,46 @@
+CONSISTENCY CHECK: SCOPED-IN vs SCOPED-OUT (2026-09-30)
+Script: 4b_consistency_check_scoped_in_out.R  |  Detail: 4b_mixed_groups.csv, 4b_group_summary.csv
+Reporting only - nothing was recoded.
+
+All 2,529 classified bills were linked when they share an official title, share a short title, or
+have near-identical CRS summaries (word overlap >= 0.85), programmatically. 519 groups of linked bills: 215 all in,
+291 all out, 13 MIXED (82 bills). Claude (AI assistant) read each mixed group and wrote the findings below;
+the decisions marked "PI decision" were made by the PI.
+
+A. SAME BILL, ONE VERSION OUT ONLY BECAUSE NEITHER MODEL CODED IT RELEVANT (never reviewed) - 14 bills
+   The out version is the same bill (identical or near-identical summary) as versions coded relevant -
+   by the research team's manual review (LEAP, cosmetology, Guard and Reserve, Patriot Penalty, Income
+   Equity, H1B SAFE, Physician Shortage) or by GPT-4o and Opus agreeing (POWER Act hr5908-115, the
+   Ledbetter bills). The matches were confirmed by Claude. These are the clear inconsistencies.
+   G002 LEAP Act (apprentice hiring credit): in hr5579-113 hr5720-113 s2234-113 hr3088-114 hr3435-114
+        hr3993-114 s574-114 hr2399-115 hr3061-115 hr3628-115 | OUT s393-115 hr1660-116 hr1774-116 hr4238-116
+   G004 Cosmetology tip-credit bills: in hr1182-107 hr2133-108 s2925-108 hr1345-109 hr3724-111 s3430-111
+        s974-112 hr5615-113 | OUT s327-109 hr3016-110 hr1957-112
+   G005 POWER Act (U visas for workplace-violation victims): in hr5908-115 (and s3207-111 hr2169-112
+        s1195-112) | OUT hr4008-114
+   G008 Guard and Reserve Financial Stability Act: in hr7155-110 hr2466-111 | OUT hr2296-109
+   G010 Patriot Penalty Elimination Act: in hr1102-109 | OUT s624-109 (identical Senate companion)
+   G011 Income Equity Act (no deduction for pay > 25x lowest): in hr2888-108 | OUT hr199-113
+   G012 H1B SAFE Act: in hr6238-109 | OUT hr3194-110
+   G013 Physician Shortage Minimization Act: in hr6276-114 | OUT s2371-114
+   G001 Fair Pay Act of 2008 (s2945-110): OUT - not the same bill as the Fair Pay Acts it shares a title
+        with, but it is a Lilly Ledbetter-type bill (pay-discrimination filing deadline), and every
+        Ledbetter bill is in (hr2831-110 s1843-110 hr11-111 s181-111)
+
+   -> PI decision 2026-09-30: all 14 brought in, as STEP 4 of 4_compile_scoped_in_bills.R.
+
+B. TEAM DECISIONS DIFFER WITHIN THE SAME FAMILY (broad small-business tax packages) - 2 families
+   G007 Small Business Tax Fairness Act: IN hr546-107 (memo include) | OUT hr2111-107 hr3832-106 (memo exclude)
+   G009 Small Employer Tax Relief Act: IN hr1037-107 (disagreement review Opus-Yes) | OUT hr3841-109 (memo exclude)
+   -> PI decision 2026-09-30: fixed in the manual-check files themselves, not in the scripts.
+      hr546-107 set to "exclude" in agreement_set_review_memo_AR_9.29.26.xlsx (resolved).
+      hr1037-107 set to 4o-No in folder 2 (..._2010pre_AS_AR_9.18.26_adj_pattern.xlsx, row 302) to
+      match hr3841-109 (resolved). Re-run after both fixes: 2 mixed groups left, both group C below.
+      Final scoped-in set: 1,132 bills.
+
+C. NOT THE SAME BILL - shared short title only, no action needed
+   G003 "CARE Act": child-labor bills (in) vs the miners' pension bill hr980-113 / s468-113 (out, pension)
+        and two unrelated 109th "CARE Acts" (hr3684-109, s1817-109, in by team decision)
+   G005 "POWER Act of 2009" s1045-111 is a training tax credit (in), unrelated to the immigration POWER Act
+   G006 "American Jobs First Act of 2011" hr3460-112 is a foreign-dividend tax bill (out), unrelated to the
+        H-1B bills of the same name (in)

@@ -1,0 +1,9 @@
+API Cost - regulation_direction_sample100_4o_opus.py
+=====================================================
+Run completed: 2026-09-29 16:09:05
+Prompt:        INPUT/tighten_loosen_prompt_9.29.26.md
+Sample:        100 bills  (random seed=42)
+
+GPT-4o:        $0.9560   (338,445 in / 10,990 out tokens)
+Claude Opus:   $7.4653   (387,873 in / 21,963 out tokens)
+TOTAL:         $8.4213

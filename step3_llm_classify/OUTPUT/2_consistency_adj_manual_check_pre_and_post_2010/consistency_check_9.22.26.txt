@@ -1,0 +1,141 @@
+CONSISTENCY CHECK: manual_decision across the pre-2010 / post-2010 4o-vs-Opus disagreement files
+Generated 2026-09-22
+Source files (NOT modified):
+  ...OUTPUT/1_manual_check_pre_and_post_2010/manual_review_full_08_10_4o_opus_2010plus_AS_AR_9.16.26.xlsx
+  ...OUTPUT/1_manual_check_pre_and_post_2010/manual_review_full_08_10_4o_opus_2010pre_AS_AR_9.18.26.xlsx
+
+METHOD
+------
+1. Combined both files (303 + 341 = 644 rows). Each row is a bill where GPT-4o and Opus
+   disagreed on relevance; "manual_decision" records which model's call the human reviewer
+   sided with (Opus-Yes / 4o-Yes -> coded Relevant here; 4o-No -> coded NotRelevant).
+2. Pass 1: grouped bills by normalized short_title (exact match after stripping years/articles).
+3. Pass 2 (today, widened per request): fuzzy-matched official_title across all 644 rows using
+   token-overlap (Jaccard similarity, threshold >=0.45), via an inverted index so only bills
+   sharing distinctive words were compared.
+4. For every candidate match/group, verified against the full summary text (already present in
+   both files) and the reviewer's own notes before treating it as a genuine same-bill or
+   same-pattern case -- several high-similarity title matches turned out to be different bills
+   (see "RULED OUT" section) and were excluded.
+
+CONFIRMED INCONSISTENCIES
+==========================
+
+1) ERISA / cooperative employing units - multiple employer welfare arrangements
+   Identical bill text (word-for-word identical summary), reintroduced 108th -> 109th Congress.
+     hr2529-109  Opus-Yes / RELEVANT     notes: "Amends ERISA, classification of employers for
+                                                  pension plan requirements"
+     hr4795-108  4o-No    / NOT RELEVANT notes: "Regulating plans rather than employers directly?
+                                                  But amends ERISA?" (reviewer's own note hedges)
+   Same bill, opposite calls, and the NotRelevant note itself signals uncertainty. --> AGREED AND MADE THIS CHANGE
+
+2) "Empowering Patients First Act" / ACA-repeal-and-replace-with-tax-credit template
+   Same bill (or same near-identical template: repeal PPACA, replace with a tax credit for
+   qualified health insurance costs via high-risk/reinsurance pools), reintroduced repeatedly
+   110th -> 114th Congress.
+     hr2300-114, s2519-114, hr2300-113, s1851-113, hr3000-112, hr105-112
+                 -> all Opus-Yes / RELEVANT   notes: "aimed at regulating health coverage options
+                                                       for small employers"
+     hr3400-111  -> 4o-No / NOT RELEVANT      notes: "Unclear - bill establishes health plans
+                                                       whose sponsors are trade associations.
+                                                       These should not be for-profit employers?"
+     hr4944-111  -> 4o-No / NOT RELEVANT      ("Siding with America's Patients Act" - same
+                                                repeal-and-replace-with-high-risk-pool-credit
+                                                template, near-identical summary wording to
+                                                hr105-112/hr3000-112)
+                    notes: "Regulates health care plans, but not directly employer's obligation
+                            to offer plans? Targeting employer does not seem to be focus of act"
+   6 Relevant vs. 2 NotRelevant on what is functionally the same bill template, both NotRelevant
+   notes hedge with a question mark rather than a firm rule. --> CODED THESE AS EXCLUDED
+
+3) "Safeguarding Classrooms/Children Harmed by ObamaCare's Onerous/Obligatory Levies Act"
+   Same bill (excludes schools from the ACA "applicable large employer" definition), reintroduced
+   113th -> 114th Congress across House and Senate.
+     hr4775-113  Opus-Yes / RELEVANT      notes: "Tricky one; educational institutions CAN be
+                                                   private employers, but typically these are
+                                                   non-profit. For safety, could include?"
+     s470-114, s2462-113, hr769-114, hr2443-113
+                 -> all 4o-No / NOT RELEVANT   notes (same wording each time):
+                                                   "Very few schools are private for-profit
+                                                    employers"
+   4 NotRelevant vs. 1 Relevant on the same bill; the lone Relevant call is itself phrased as a
+   hedge ("For safety, could include?"), not a firm disagreement on the merits. --> CODED THESE AS EXCLUDED
+
+4) Kidney Disease Medicare benefits bills (House/Senate companions, same Congress)
+     s2163-112   Opus-Yes / RELEVANT      notes: "Bill focused on expanding health benefits to
+                                                   kidney disease patients"
+     hr6011-112  4o-No    / NOT RELEVANT  notes: "Focused on Medicare, impact on employers
+                                                   incidental"
+   Same official title, same Congress (112th), literal House/Senate companion bills - the two
+   notes talk past each other rather than applying one shared standard. --> CODED THESE AS EXCLUDED
+
+5) "Healthy Lifestyles and Prevention America Act"
+     s174-112    4o-No    / NOT RELEVANT  (post-2010) notes: "Focus is on national health goals,
+                                                                implications for wage/labor seem
+                                                                incidental"
+     hr5951-109  Opus-Yes / RELEVANT      (pre-2010)  notes: "There's a component here (tax
+                                                                credit) for paying fitness fees
+                                                                for employees; but that does not
+                                                                seem like main focus of the bill"
+   Same bill, split across the pre/post-2010 file boundary. Also worth flagging on its own:
+   hr5951-109's own note argues AGAINST relevance ("does not seem like main focus") yet the
+   decision is Relevant - the note and decision point opposite directions even before comparing
+   it to s174-112. --> CODED THESE AS EXCLUDED
+
+6) Unemployment/COBRA extension acts of 2010 (near-duplicate competing bills, same Congress)
+     hr4691-111  Opus-Yes / RELEVANT      "Temporary Extension Act of 2010" - notes: "Directly
+                                                related to extending unemployment benefits"
+     hr4851-111  4o-No    / NOT RELEVANT  "Continuing Extension Act of 2010" - notes: "Tricky;
+                                                primary focus of bill does not seem to be on
+                                                private employer wage/benefit obligations; this
+                                                seems only incidental via COBRA?"
+   Both bills amend the same Emergency Unemployment Compensation program and both include a
+   COBRA subsidy extension; they differ only in which specific extension date each one sets.
+   Opposite calls on what is substantively the same mechanism. --> CODED THESE AS EXCLUDED
+
+7) (Softer / structural, not same-bill) Omnibus small-business bills with one incidental
+   employer-benefit provision
+     s3857-109   Opus-Yes / RELEVANT   "BOOST Act" - notes: "Deduction for self-employment income
+                                            is relevant, but other aspects may be too general"
+     hr4936-114  4o-No    / NOT RELEVANT   "Main Street Jobs and Opportunity Act" - notes: "This
+                                            bill covers many areas - one area is specifically
+                                            focused on wage/labor... but I think it's hard to
+                                            argue that's the main motivation... omnibus bill?"
+   Different bills, but the same underlying judgment call (a multi-topic bill where an
+   employer-benefit provision is one clause among several unrelated ones) was resolved oppositely.
+   Flagged separately from 1-6 since it's a pattern-level inconsistency rather than the same bill
+   coded two ways - worth a standard/rule decision rather than a per-bill fix. --> CODED THESE AS EXCLUDED
+
+RULED OUT (looked similar by title, but checked out as NOT inconsistent)
+==========================================================================
+- CARE Act: hr980-113 (miners' pension/health benefits) vs. s1817-109 (Davis-Bacon wage
+  suspension in disaster areas) - two unrelated bills that happen to share a common acronym.
+- hr2626-110 vs. the "Empowering Patients First" cluster above: shares the boilerplate phrase
+  "incentives to encourage health insurance coverage" in its title, but is a substantively
+  different bill (imposes a direct tax/penalty on employers who don't contribute to employee
+  health coverage) - correctly coded Relevant on its own merits, not part of that cluster.
+- s2010-108 (Opus-Yes) vs. hr4262-108 / s2381-108 (4o-No): superficially similar "immigration
+  reform" titles, but s2010-108 imposes real employer obligations (labor recruitment/attestation
+  requirements for hiring H-2B/H-2C workers) that the SOLVE Act pair does not have (focused on
+  undocumented-immigrant status adjustment and Social Security record correction only). The split
+  decision is substantively correct, not an inconsistency.
+- The large "repeal the ACA" bill cluster (hr2829-114, hr1592-115, hr352-116 coded Relevant vs.
+  roughly a dozen bills incl. hr132-113, s177-113, hr4972-111, hr4901-111, hr4903-111, hr5005-111,
+  s3152-111, hr3622-113, hr3682-112, s222-115, s1718-114 coded NotRelevant): this was the single
+  largest fuzzy-match cluster and initially looked like a major inconsistency. On reading the
+  actual summaries, it resolves to a consistently-applied, explicitly-stated rule: bills that
+  simply repeal the ACA wholesale with no employer-specific mechanism (e.g. hr132-113/s177-113,
+  reviewer note: "I think a general Obamacare repeal is too broad; if it were a bill specifically
+  targeting the employer mandate, I'd have said yes") were coded NotRelevant, while bills that
+  specifically repeal/exempt the large-employer mandate penalty (hr2829-114) or exempt group
+  health plan sponsors from ACA penalties (hr1592-115/hr352-116, "Holding Health Insurers Harmless
+  Act") were coded Relevant. This is a real, deliberate distinction, not a coding inconsistency -
+  flagged here mainly as a methodology note: title/summary similarity alone overstates apparent
+  inconsistency in a large recurring bill family; the specific mechanism matters.
+
+SUMMARY
+-------
+7 confirmed inconsistency groups (6 same-bill/same-template, 1 structural-pattern), covering
+roughly 20 individual bill rows, out of 644 total rows and 127 shared-short-title groups /
+821 fuzzy-title-matched pairs checked. 4 additional candidate clusters were investigated and
+ruled out after reading full bill summaries.

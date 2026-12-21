@@ -1,0 +1,83 @@
+CONSISTENCY CHECK - ROUND 2 (re-sweep of the _adj files after your recoding pass)
+Generated 2026-09-22
+Source files checked (read-only, NOT modified):
+  manual_review_full_08_10_4o_opus_2010plus_AS_AR_9.16.26_adj.xlsx
+  manual_review_full_08_10_4o_opus_2010pre_AS_AR_9.18.26_adj.xlsx
+(previous round's output, consistency_check_9.22.26.txt, is untouched)
+
+METHOD
+------
+Re-ran the same two passes from round 1 (exact-match on normalized short_title, then fuzzy
+token-overlap/Jaccard >=0.45 on official_title) against the new manual_decision values in the
+_adj files, to check (a) whether the round-1 fixes actually landed correctly and (b) whether any
+new mismatches exist elsewhere in the full 642-row set.
+
+FINDING #1 - DATA-ENTRY GAP, NOT JUST A JUDGMENT CALL (most important finding this round)
+============================================================================================
+hr2529-109 (pre-2010 file): the "consistency_adjustment" column says
+  "recoded this to no for consistency with: hr4795-108"
+...but the "manual_decision" cell itself still literally reads "Opus-Yes" (and
+manual_decision_AR also still reads "Opus-Yes"). The note describes an intended recode that was
+never actually applied to the decision column. Any downstream script that reads manual_decision
+directly (rather than the adjustment notes) will still treat this bill as Relevant, contradicting
+the stated intent. Worth a quick check of whether other rows have this same note-vs-cell gap -
+this one surfaced because it's the only bill in a mismatched pair after the round-1 fixes.
+
+FINDING #2 - DAVIS-BACON THRESHOLD BILLS: STILL SPLIT (this one was in the original file set,
+flagged in the very first pass before the fuzzy-match round, but was left out of the round-1
+consistency_check_9.22.26.txt file by an oversight on my part - flagging now since it's still
+live in the _adj files)
+=================================================================================================
+Identical official title (Davis-Bacon Act contract threshold):
+  hr3135-112, hr1637-113  ->  Opus-Yes / RELEVANT   adj: "davis-bacon adjustment"
+  hr2654-115              ->  4o-No    / NOT RELEVANT  adj: (blank, untouched)
+Two of the three identical bills were reconfirmed/adjusted to Relevant; the third was never
+revisited and is still coded the opposite way.
+
+OBSERVATION (not a new finding, but worth flagging given the standard shift this round) - the
+ACA-repeal cluster
+====================================================================================================
+This is the same cluster ruled out in round 1 as a deliberate, consistently-applied distinction:
+  hr2829-114, hr1592-115, hr352-116  -> Opus-Yes / RELEVANT (specifically repeal/exempt the
+        large-employer mandate penalty or plan-sponsor ACA penalties)
+  ~13 other "repeal the ACA" bills (hr132-113, s177-113, s106-115, s336-114, s339-114, s222-115,
+        s1718-114, hr3622-113, hr3682-112, hr4901-111, hr4903-111, hr4972-111, hr5005-111,
+        s3152-111) -> 4o-No / NOT RELEVANT (generic, whole-ACA repeal with no employer-specific
+        mechanism named)
+None of these rows were touched in this adjustment pass. Given that round 1's broader theme was
+"exclude a bill when the qualifying employer provision is secondary to the bill's larger, different
+purpose" (applied to the Empowering Patients First / Safeguarding Classrooms / Kidney Disease /
+Healthy Lifestyles / Unemployment-COBRA / omnibus small-business groups), it's worth deciding
+whether hr2829-114 should be reconsidered under that same lens - its own primary purpose is a
+comprehensive ACA repeal, and the employer-mandate-penalty repeal is one named provision within
+that broader repeal, structurally similar to the now-excluded Empowering Patients First bills
+(which also contained a real employer-relevant tax-credit provision inside a broader repeal-and-
+replace bill). Not asserting this is wrong - the existing "generic repeal vs. employer-mandate-
+specific repeal" rule is a defensible, explicit standard - just flagging the tension now that the
+broader standard has shifted, so it's a deliberate choice either way rather than an oversight.
+
+RULED OUT AGAIN AFTER RE-CHECK (still correct, no change needed)
+===================================================================
+- hr2626-110 vs. the Empowering Patients First cluster (hr2300-114, hr2300-113, hr3000-112,
+  s1851-113, s2519-114): still a false positive from shared boilerplate title language
+  ("incentives to encourage health insurance coverage") - hr2626-110 is a substantively different
+  bill (imposes a direct penalty on employers who don't contribute to employee coverage) and is
+  correctly coded Relevant on its own merits, independent of the now-excluded cluster.
+- s393-108 (Opus-Yes) vs. s1000-108 / hr2168-108 (4o-No, both touched this round via "pulled
+  manual_decision_AR into the manual_decision column"): all three involve the identical employer
+  tax credit for reservist employees, but s393-108 is a narrow bill entirely about that credit
+  (primary purpose = the credit itself), while s1000-108/hr2168-108 are broader military
+  retirement/TRICARE-eligibility bills where the same credit is one clause among several -
+  reviewer notes on both make this distinction explicit ("focus of bill is on supporting
+  reservists and may not generally be about wage/labor issue"). This is the same
+  narrow-bill-vs-broad-bill-with-the-credit-as-one-clause pattern as the ACA-repeal cluster above,
+  and is internally consistent with it - flagged together for awareness, not as separate findings.
+
+SUMMARY
+-------
+2 concrete issues to act on: (1) hr2529-109's manual_decision cell needs to actually be updated to
+match its own adjustment note, (2) hr2654-115 needs the same "davis-bacon adjustment" applied to
+it that its two identical siblings already got, if that's still the intended call. 1 standing
+policy question worth a deliberate yes/no: whether the ACA-repeal cluster's "employer-mandate-
+specific repeal" carve-out should be revisited now that similar secondary-provision bills
+elsewhere have been excluded. No new same-bill mismatches found beyond these.

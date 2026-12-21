@@ -1,0 +1,9 @@
+API Cost - regulation_direction_full_4o_opus.py
+=================================================
+Run completed: 2026-10-01 20:04:20
+Prompt:        INPUT/tighten_loosen_prompt_9.29.26.md
+Bills:         1132 / 1132 total scoped-in bills
+
+GPT-4o:        $16.4698   (5,725,898 in / 215,509 out tokens)
+Claude Opus:   $128.0442   (6,521,385 in / 402,979 out tokens)
+TOTAL:         $144.5140

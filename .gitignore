@@ -1,3 +1,16 @@
+# Keep CSV files, Excel workbooks, templates and add-ins local throughout Step 0
+*.csv
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.xlt
+*.xltx
+*.xltm
+*.xla
+*.xlam
+*.xlw
+
 Fenghe_replication/selected_bill_texts/
 Fenghe_replication/llm_input_texts_2726/
 Fenghe_replication/llm_input_texts_no_prefilter/
@@ -26,4 +39,13 @@ Fenghe_replication/pull_bills/llm_input_metadata_no_prefilter.csv
 Fenghe_replication/HPC/llm_bill_VT27_category_outputs_*/
 
 # HPC job log files
+*.out
+*.err
+*.error
 Fenghe_replication/HPC/**/logs/
+
+# Full text bill inputs for step4 regulation direction classification (large, do not track)
+step4_llm_regulation_classify/INPUT/full_text/
+
+# Local bill text inputs for the deprecated financial bill selection pipeline
+/step2_HPC/_deprecated/SELECT_FINANCIAL_BILLS/llm_input_texts_2726/**/*.txt

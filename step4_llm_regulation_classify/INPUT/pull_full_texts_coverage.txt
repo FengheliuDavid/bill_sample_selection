@@ -1,0 +1,10 @@
+pull_full_texts.py coverage report
+===================================
+Bills in scoped-in set:           1132
+Rows found in bill_text.db:       1132
+  - already existed (skipped):    551
+  - newly saved as _full_text.txt: 581
+  - empty text_html (skipped):    0
+Missing from bill_text.db:        0
+
+Total _full_text.txt on disk: 1132/1132 (100.0%)

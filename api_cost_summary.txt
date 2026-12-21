@@ -1,0 +1,96 @@
+API Cost Summary — Step 0 Bill Sample Selection
+================================================
+Last updated: 2026-10-14
+
+========================================
+STEP 3 — Relevance Classification
+(GPT-4o + Claude vs. 2,529 Qwen-flagged bills)
+========================================
+
+Run 1  2026-07-31  compare_bills_07_31.py (est.)
+  GPT-4o:         $1.33
+  Claude Sonnet:  $1.63
+  Total:          $2.96
+
+Run 2  2026-07-31  compare_206bills_07_31_step2.py
+  GPT-4o:         $1.23
+  Claude Sonnet:  $1.76
+  Claude Opus:    $8.22
+  Total:         $11.21
+
+Run 3  2026-07-31  compare_206bills_07_31_step2b.py
+  GPT-4o:         $1.20
+  Claude Sonnet:  $1.71
+  Claude Opus:    $7.87
+  Total:         $10.78
+
+Run 4  2026-07-31  compare_bills_07_31_3model.py
+  GPT-4o:         $1.03
+  Claude Sonnet:  $1.43
+  Claude Opus:    $7.06
+  Total:          $9.53
+
+Run 5  2026-08-14  compare_full_sample_bills_08_10_4o_opus.py (2,529 bills)
+  GPT-4o:         $8.09
+  Claude Opus:   $55.07
+  Total:         $63.16
+
+  Re-run 5a  2026-08-16  54 Opus API-error bills
+  Claude Opus:    $3.56
+
+  Re-run 5b  2026-08-16  14 remaining Opus API-error bills
+  Claude Opus:    $1.78
+
+Step 3 TOTAL:   $102.96  (from api_cost_all_runs.txt; model sub-totals sum to $102.97 due to rounding in early runs)
+  GPT-4o:        $12.88
+  Claude Sonnet:  $6.53
+  Claude Opus:   $83.56
+
+========================================
+STEP 5 — Regulation Direction Classification
+(GPT-4o + Claude Opus vs. scoped-in bills)
+========================================
+
+Run 1  2026-09-17  100-bill sample, prompt 9.17.26 (recovered pre-folder run)
+  GPT-4o:         $1.49
+  Claude Opus:   $11.77
+  Total:         $13.25
+
+Run 2  2026-09-25  10-bill test, prompt 9.25.26
+  GPT-4o:         $0.15
+  Claude Opus:    $1.21
+  Total:          $1.36
+
+Run 3  2026-09-25  100-bill sample, prompt 9.25.26
+  GPT-4o:         $1.53
+  Claude Opus:   $11.95
+  Total:         $13.48
+
+Run 4  2026-09-29  100-bill sample, prompt 9.29.26 (resumed from 40-bill checkpoint; 60 bills tracked)
+  GPT-4o:         $0.96
+  Claude Opus:    $7.47
+  Total:          $8.42
+  Note: ~$5 untracked for the interrupted first 40 bills
+
+Run 5  2026-10-01  Full 1,132-bill run, prompt 9.29.26
+  GPT-4o:        $16.47
+  Claude Opus:  $128.04
+  Total:        $144.51
+
+Step 5 TOTAL:   $181.03  (+ ~$5 untracked)
+  GPT-4o:        $20.59
+  Claude Opus:  $160.44
+
+========================================
+GRAND TOTAL
+========================================
+
+  GPT-4o:            $33.47   (11.8%)
+  Claude Sonnet:      $6.53    (2.3%)
+  Claude Opus:       $244.00  (85.9%)
+
+  OpenAI total:      $33.47   (11.8%)
+  Anthropic total:  $250.53   (88.2%)
+
+  GRAND TOTAL:      ~$284.00
+  (true total ~$289 accounting for untracked interrupted run)
