@@ -1,156 +1,109 @@
-# Incremental bill update through 2019
+# Step 0 — Audit bill coverage through 2019
 
-Include measures introduced from 2000-01-01 through 2019-12-31 (`hr`, `s`,
-`hjres`, `sjres`). Match by bill ID including Congress number. Preserve the
-archived SQLite databases and original decisions.
+**Step 3 is awaiting manual review.** GPT-4o and Claude Opus 4.6 classified
+all 241 Qwen candidates and disagreed on 54.
 
-The archive ends on 2019-09-27. Of 102,593 measures, 94,365 entered Step 1
-and 8,228 lacked summaries.
+The scripts are in Git. Data files are in Dropbox under each step's folder.
 
-## Combined audit with Congress.gov
+## Why we updated the sample
 
-After completing the [ProPublica audit](step0_audit/audit.py) on December 20, 2026, we used Congress.gov to fill gaps in ProPublica's coverage because both sources provide bill summaries written by the Congressional Research Service (CRS).
+We study whether legislators respond to local labor violations by sponsoring
+or voting for bills that strengthen regulation of private employers. Alexa
+asked us to revisit the bill sample because the original data pull left large
+gaps near the end of the study period, especially in 2018 and 2019.
 
-Use `step0_audit/OUTPUT/combined/` for the updated sample and its parent
-folder for the ProPublica-only audit. The 337 revised summaries were set aside.
+The original pull missed bills in two ways. First, our archived database
+contained 102,593 measures introduced since 2000, but only 94,365 had a
+Congressional Research Service (CRS) summary. The original screening required
+a summary, so 8,228 measures dropped out before classification. Second, the
+latest introduction date in the archive was September 27, 2019. Measures
+introduced later that year were absent entirely.
 
-Congress.gov filled 1,333 of 1,343 gaps. Together with 8,408 ProPublica
-additions, this gives **9,741 bills to screen** and summaries for 104,106
-of 104,116 measures. The ten remaining IDs are reserved bill numbers from
-2003, 2005 and 2007.
+We wanted to cover introductions through December 31, 2019 while preserving
+the team's original coding and manual review. We screened only bills absent from the original sample and
+kept the original decisions for the 337 bills whose summaries had changed.
 
-| Year introduced | Added from Congress.gov | Remaining gaps |
-|---|---:|---:|
-| 2012 | 44 | 0 |
-| 2013 | 2 | 0 |
-| 2018 | 6 | 0 |
-| 2019 | 1,281 | 0 |
-| All other years | 0 | 10 |
+## How we recovered missing summaries
 
-Of the additions, 1,330 use introduced-version summaries. Three 2018
-records only had public-law summaries available (`s2961-115`, `s3170-115`,
-`s3367-115`). All 8,820 measures introduced in 2019 now have summaries.
+We compared a fresh ProPublica download with the
+archived database and original sample on December 20, 2026. We matched House
+and Senate bills and joint resolutions by bill ID, including the Congress
+number. ProPublica's 116th Congress file was last updated in December 2020,
+so even the fresh download lacked summaries for 1,281 bills introduced in
+2019. We used Congress.gov to fill gaps across all years because both sources
+distribute CRS summaries. Where multiple versions existed, we preferred the
+introduced version for the supplement.
 
-| `summary_source` | Bills | Source |
-|---|---:|---|
-| `propublica_original` | 94,365 | Original Step 1 sample |
-| `propublica_updated` | 8,408 | Refreshed ProPublica ZIPs |
-| `congress_gov_supplement` | 1,333 | Congress.gov API |
-| `missing` | 10 | No usable summary |
+## Summary coverage by introduction year
 
-### Reproduce the supplement
+| Year | Original sample | Added via ProPublica | Added via Congress.gov | Updated sample |
+|---|---:|---:|---:|---:|
+| 2000–2016 | 83,818 | 10 | 46 | 83,874 |
+| 2017 | 6,365 | 797 | 0 | 7,162 |
+| 2018 | 1,703 | 2,541 | 6 | 4,250 |
+| 2019 | 2,479 | 5,060 | 1,281 | 8,820 |
+| **Total** | **94,365** | **8,408** | **1,333** | **104,106** |
 
-From `step0_audit/`, use Python 3.12+ with `requests`, `beautifulsoup4` and `openpyxl`.
+The updated sample counts bills with summaries, before any relevance screen.
+All 8,820 bills introduced in 2019 now have summaries. The only ten gaps
+among the 104,116 records are reserved bill numbers.
 
-1. Run `python audit.py` to compare ProPublica records with the archive.
-2. Set `DATA_GOV_API_KEY` to a data.gov key. Run `python fetch_congress.py`
-   to cache responses in `INPUT/congress/`. Both scripts also read
-   `INPUT/congress.zip` directly and skip cached IDs.
-3. Run `python supplement.py` offline to verify IDs and rebuild the combined
-   tables. It requires all responses and prefers introduced summaries,
-   then the earliest available legislative action, breaking ties by latest update.
+In [step0_audit/](step0_audit/), `audit.py`, `fetch_congress.py` and `supplement.py` produce the audit. See `OUTPUT/combined/annual_coverage_audit.xlsx` for yearly counts and `OUTPUT/combined/incremental_bill_ids.csv` for the 9,741 additional bills and their summaries.
 
-### Combined outputs
+# Step 1 — Prepare incremental inputs
 
-- `annual_coverage_audit.xlsx` compares both audits. The CSV reports yearly
-  counts, separating unresolved archived IDs (`still_missing`) from newly
-  observed IDs without summaries (`new_missing`).
-- `bill_comparison.csv` records each bill?s source and both audit statuses.
-- `incremental_bill_ids.csv` contains screening candidates. For Congress.gov,
-  `summary_date` records the API update, `action_date` the legislative action,
-  and `pp_gap` the original gap type.
-- `congress_gov_checks.csv` documents text, versions, stage and retrieval details.
-- `missing_summaries.csv` lists unresolved IDs.
+We paired ProPublica titles and the selected
+summaries with policy areas and legislative subjects from Congress.gov.
+The metadata records each summary's source in `summary_source`. All 9,741
+bills had official titles and summaries. We kept bills with missing policy
+areas or subjects and left those fields blank.
 
-## Model inputs and original sources
+In [step1_pull_bills/](step1_pull_bills/), `fetch_subjects.py` and `prepare_inputs.py` build `OUTPUT/incremental_qwen_input.zip`. Keep the ZIP compressed in Dropbox and extract it on the cluster.
 
-Checks indicate prompt fields, which may be blank for individual bills.
-Steps 2?3 assess relevance and Step 4 assesses regulatory direction.
+# Step 2 — Screen for relevance with Qwen
 
-| Input variable | Qwen (Step 2) | GPT/Opus (Step 3) | GPT/Opus (Step 4) | Original source |
-|---|:---:|:---:|:---:|---|
-| Official title | ✓ | ✓ | ✓ | ProPublica |
-| Short title | ✓ | ✓ | | ProPublica |
-| Policy area | ✓ | ✓ | | Congress.gov |
-| Legislative subjects | ✓ | ✓ | | Congress.gov |
-| CRS summary | ✓ | ✓ | ✓ | ProPublica |
-| Full legislative text | | | ✓ | GovInfo |
+Qwen3.6-27B ran on the university HPC
+cluster using the [original prompt](../step2_HPC/8_llm_categorize_VT27_bills_prompt_08_10.md).
+It used the titles, policy area, subjects and first 4,000 summary characters
+to identify bills related to wages, hours or benefits.
 
-The original [Qwen script](../step2_HPC/8_llm_categorize_VT27_bills_full_qwen.py)
-uses the first 4,000 characters of the Congressional Research Service (CRS)
-summary. GPT-4o and Claude Opus 4.6 receive the entire summary during both
-[relevance review](../step3_llm_classify/1_compare_full_sample_bills_08_10_4o_opus.py)
-and [direction coding](../step4_llm_regulation_classify/LLM_on_full_sample/1_run_full_sample_4o_opus.py).
-Direction coding also uses up to 60,000 characters of legislative text.
-The original script marks unavailable text explicitly in the prompt.
+| Summary source | Screened | Screened out | Wage and hour | Healthcare | Pension | Sent to Step 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| ProPublica | 8,408 | 8,204 | 121 | 52 | 31 | 204 |
+| Congress.gov | 1,333 | 1,296 | 13 | 20 | 4 | 37 |
+| **Total** | **9,741** | **9,500** | **134** | **72** | **35** | **241** |
 
-## Workflow
+The three topic columns are Qwen's preliminary labels. **All 241 candidates**
+advance to Step 3, including those labeled healthcare or pension.
 
-Steps 0–2 are complete. Step 3 starts with the 241 bills Qwen flagged.
+[step2_HPC/](step2_HPC/) contains the [classifier](step2_HPC/8_llm_categorize_VT27_bills_incremental_qwen.py) and [Slurm script](step2_HPC/run_llm_categorize_VT27_bills_incremental_qwen.sh). The merged results are in `OUTPUT/llm_bill_VT27_merged_incremental_2019_qwen.csv`.
 
-Record each source, retrieval date and file version where available. Keep
-downloads and updated results separate from the original files.
+# Step 3 — Decide which bills belong in the sample
 
-### 0. Audit coverage (`step0_audit/`)
+[compare_incremental.py](step3_llm_classify/compare_incremental.py) matched the
+241 bills flagged by Qwen (`category_ids = 1`) to Step 1 inputs by `bill_id`.
+GPT-4o and Claude Opus 4.6 independently assessed relevance using the original
+prompt, titles, policy areas, subjects and full CRS summaries.
 
-The completed audit compared refreshed ProPublica records with `bill.db`
-and the original Step 1 sample. Only IDs outside that sample with usable
-summaries proceed. These include archived bills with recovered summaries
-and newly observed bills, including those introduced after the cutoff.
+| GPT-4o | Opus | Bills |
+|---|---|---:|
+| Relevant | Relevant | 165 |
+| Relevant | Irrelevant | 8 |
+| Irrelevant | Relevant | 46 |
+| Irrelevant | Irrelevant | 22 |
+| **Total** | | **241** |
 
-### 1. Prepare incremental inputs (`step1_pull_bills/`)
+The models agreed on 187 bills (77.6%). The workbook includes only the
+54 disagreements on relevance. Topic differences alone do not trigger review.
+All classifications are in `step3_llm_classify/OUTPUT/compare_incremental_4o_opus.csv`.
 
-Run `python fetch_subjects.py` with `DATA_GOV_API_KEY` set to cache
-Congress.gov policy areas and legislative subjects in `INPUT/congress_subjects.db`.
-Reruns fetch only missing IDs. Run `python prepare_inputs.py` offline to
-join these fields to the audited titles and summaries. Blank fields stay
-blank. See `OUTPUT/input_coverage.csv` for counts by year.
+## Prepare the dated review workbook
 
-Upload `OUTPUT/incremental_qwen_input.zip` to the cluster and extract it
-inside the incremental run's `INPUT/` directory. It contains
-`llm_input_metadata_no_prefilter.csv` with `summary_source` and
-`llm_input_texts_no_prefilter/{bill_id}_summary.txt` for each bill.
-Keep the ZIP compressed in Dropbox.
+From `step3_llm_classify/`, run `python add_introduction_dates.py` with
+`openpyxl` installed. The [script](step3_llm_classify/add_introduction_dates.py)
+matches Step 1 introduction dates by bill ID and checks them against the
+comparison CSV. It adds `introduced_at` after `bill_id` in a separate copy,
+preserving the original workbook. This step makes no API calls.
 
-### 2. Qwen screening results (`step2_HPC/`)
-
-Qwen3.6-27B screened all 9,741 bills across eight Slurm tasks. The merged
-file `OUTPUT/llm_bill_VT27_merged_incremental_2019_qwen.csv` matches every
-Step 1 ID exactly once, with no parse errors. Qwen screened out 9,500 bills.
-
-| Qwen category | Bills flagged |
-|---|---:|
-| Wage and hour | 134 |
-| Healthcare | 72 |
-| Pension | 35 |
-| **Total for Step 3** | **241** |
-
-Pass all rows with `category_ids = 1` to Step 3. Apply topic exclusions
-after the independent relevance review.
-
-For a rerun, place the [original prompt](../step2_HPC/8_llm_categorize_VT27_bills_prompt_08_10.md)
-beside the [incremental classifier](step2_HPC/8_llm_categorize_VT27_bills_incremental_qwen.py)
-in `INCREMENTAL_update_2019/` on the cluster. The [Slurm script](step2_HPC/run_llm_categorize_VT27_bills_incremental_qwen.sh)
-uses that capitalization. Merge the eight task CSVs with one header.
-
-### 3. Reconcile relevance (`step3_llm_classify/`)
-
-Have GPT-4o and Claude Opus 4.6 classify each candidate independently.
-Alexa and Aneesh reconcile disagreements and review flagged agreements.
-Apply the original healthcare and pension exclusions. Check reintroductions
-and equivalent bills against both the original and incremental decisions.
-Record the inclusion decision and its basis for each candidate.
-
-### 4. Classify regulatory direction (`step4_llm_regulation_classify/`)
-
-Retrieve full legislative text from GovInfo only for bills retained in
-Step 3. Record the text version and any gaps in coverage. Run GPT-4o and
-Claude Opus 4.6 independently with the original tightening/loosening prompt.
-Alexa and Aneesh reconcile disagreements and resolve any relevance concerns
-before finalizing direction.
-
-### 5. Merge reviewed results (`step5_merge_original_and_incremental/`)
-
-Check for duplicate bill IDs within and across samples. Append reviewed
-additions, label each bill as original or incremental, and verify annual
-counts against the audit. Write the combined sample to a separate file.
+Alexa and Aneesh should record decisions in
+`manual_review/manual_review_incremental_4o_opus_with_dates.xlsx`.
