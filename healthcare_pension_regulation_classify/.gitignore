@@ -1,0 +1,7 @@
+**/OUTPUT/*
+**/manual_review/*
+!.gitkeep
+__pycache__/
+*.db
+*.sqlite
+*.zip
