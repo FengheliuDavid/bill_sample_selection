@@ -1,14 +1,12 @@
 # Step 0 — Audit bill coverage through 2019
 
-**Step 3 is awaiting manual review.** GPT-4o and Claude Opus 4.6 classified
-all 241 Qwen candidates and disagreed on 54.
+**Step 3 is complete.** Alexa and Aneesh finished the relevance review on
+December 23, 2026. Of 241 candidates, 191 were retained and 50 excluded.
 
-The scripts are in Git. Data files are in Dropbox under each step's folder.
 
 ## Why we updated the sample
 
-We study whether legislators respond to local labor violations by sponsoring
-or voting for bills that strengthen regulation of private employers. Alexa
+Alexa
 asked us to revisit the bill sample because the original data pull left large
 gaps near the end of the study period, especially in 2018 and 2019.
 
@@ -26,9 +24,7 @@ kept the original decisions for the 337 bills whose summaries had changed.
 ## How we recovered missing summaries
 
 We compared a fresh ProPublica download with the
-archived database and original sample on December 20, 2026. We matched House
-and Senate bills and joint resolutions by bill ID, including the Congress
-number. ProPublica's 116th Congress file was last updated in December 2020,
+archived database and original sample on December 20, 2026. ProPublica's 116th Congress file was last updated in December 2020,
 so even the fresh download lacked summaries for 1,281 bills introduced in
 2019. We used Congress.gov to fill gaps across all years because both sources
 distribute CRS summaries. Where multiple versions existed, we preferred the
@@ -93,8 +89,8 @@ prompt, titles, policy areas, subjects and full CRS summaries.
 | Irrelevant | Irrelevant | 22 |
 | **Total** | | **241** |
 
-The models agreed on 187 bills (77.6%). The workbook includes only the
-54 disagreements on relevance. Topic differences alone do not trigger review.
+The models agreed on 187 bills (77.6%). The initial review workbook included
+only the 54 disagreements on relevance.
 All classifications are in `step3_llm_classify/OUTPUT/compare_incremental_4o_opus.csv`.
 
 ## Prepare the dated review workbook
@@ -105,5 +101,16 @@ matches Step 1 introduction dates by bill ID and checks them against the
 comparison CSV. It adds `introduced_at` after `bill_id` in a separate copy,
 preserving the original workbook. This step makes no API calls.
 
-Alexa and Aneesh should record decisions in
-`manual_review/manual_review_incremental_4o_opus_with_dates.xlsx`.
+## Final decisions
+
+Run [compile_relevance.py](step3_llm_classify/compile_relevance.py) from
+`step3_llm_classify/` to apply the final workbook
+`manual_review/manual_review_incremental_4o_opus_with_dates_AS_AR_12.23.26_final.xlsx`.
+
+- On `Manual Review`, `manual_decision` includes 25 bills and excludes 29.
+- On `additional 3 bills`, `final_decision` adds `s3126-115` and `hr1557-116`
+  and removes `hr1084-116` for consistency with earlier decisions.
+- The other 184 agreements stand (164 relevant and 20 irrelevant).
+
+`OUTPUT/incremental_relevance_audit.csv` records all 241 decisions.
+`OUTPUT/incremental_relevant_bills.csv` contains the 191 retained bills.
