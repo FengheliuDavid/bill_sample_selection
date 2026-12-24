@@ -1,0 +1,65 @@
+CONSISTENCY CHECK: 54 NEW DISAGREEMENT BILLS vs THE MAIN STEP 0 SAMPLE (2026-12-23)
+File checked: manual_review/manual_review_incremental_4o_opus_with_dates_AS_AR_12.23.26_final.xlsx
+Script: 1_link_incremental_to_main.R (links: 1_links.csv; closest main bills: 1_nearest_main_bills.csv)
+Relevance only, before the healthcare/pension topic screen. Main-sample codings are not changed (PI).
+Claude (AI assistant) read all 54 bills and compared each with the main-sample bills that share its
+title or summary and with its 5 most similar main-sample bills. Recommendations only; nothing recoded.
+
+A. RECOMMENDED CHANGES (3)
+  hr1291-116  Student Job Protection Act of 2019            4o-No -> Opus-Yes
+      Same bill as hr287-115, hr520-114, hr5298-113 (Student Job Protection Act 2014/2015/2017) and
+      the Student Worker Exemption Acts hr5262-113, hr210-114, s3463-114 - all Opus-Yes in the main
+      sample. The main sample did not exclude bills because the employer is a university.
+  hr6912-115  No Bonuses in Bankruptcy Act of 2018           4o-No -> Opus-Yes
+      Main-sample bills limiting executive pay or bonuses are coded relevant: Fairness and
+      Accountability in Reorganizations Act (hr5113-109, s2556-109; executive pay in bankruptcy),
+      Compensation Fairness Act s651-111 (tax on bonuses at bailout recipients), Stop the Greed on
+      Wall Street Act s3693-110, Excessive Pay Shareholder Approval Act s1006-111, End GREED Act
+      hr1575-111 - all Opus-Yes.
+  hr5104-116  Respect Graduate Student Workers Act           4o-No -> 4o-Yes
+      Keeps paid student workers at private universities covered as employees under labor law. The
+      main sample codes labor-law (NLRA) bills relevant (e.g. Employee Free Choice Act s1925-108,
+      s842-109; Right to Organize Act s1102-107) and does not exclude university employers (see
+      hr1291-116 above).
+
+B. CODING ALREADY CONSISTENT, SECOND CODER'S COLUMN DIFFERS (1)
+  s2849-116   Tax Excessive CEO Pay Act of 2019  manual_decision Opus-Yes, manual_AR 4o-No (flagged)
+      Main precedents are all relevant: CEO Accountability and Responsibility Act hr3633-115,
+      hr6242-114; Equity in Compensation Act s2312-116; Fair Share for Workers Act s2445-116;
+      CEO-Employee Pay Fairness Act hr5662-113; Income Equity Act hr2888-108. Keep Opus-Yes.
+
+C. JUDGMENT CALL, NO CLOSE MAIN PRECEDENT (1)
+  hr3882-116  Even Playing Field Act (4o-No)
+      Equal pay for amateur athletes AND for paid coaches, trainers and staff of sports governing
+      bodies. Main sample codes pay-equity bills relevant (Fair Pay Act, Paycheck Fairness) and the
+      college-athlete bill hr6749-115 not relevant. Leans relevant because of the paid-staff
+      requirement; not relevant stands if the bill is read as being about athletes.
+
+D. LABEL TYPOS (meaning unchanged; the label names a model that did not make that call)
+  s2915-115 POWER Act        Opus-Yes -> 4o-Yes  (GPT-4o said relevant, Opus did not)
+  hr6757-115 Family Savings  4o-No    -> Opus-No (GPT-4o said relevant, Opus did not)
+  hr5104-116                 4o-No    -> 4o-Yes  if changed as in A (otherwise Opus-No)
+
+E. CONSISTENT WITH THE MAIN SAMPLE (49) - examples of the precedent used
+  Health plan coverage, billing, drug-pricing and transparency rules (No): main codes group-health
+  coverage-content bills not relevant (e.g. hr628-115, hr3630-116, hr5234-111, hr2972-114).
+  Same bill as a main-sample bill, same call: NCAA Act (hr6749-115), PASS Act (Retail Investor
+  Protection Acts), Airline Accountability (s2079-115), POWER Act (hr5908-115), Pension Stability
+  (s2318-115), Direct Seller (hr7029-115), subminimum wage (hr6471-115), Justice for Servicemembers
+  (hr2750-116), SMART flat tax (s893-115 etc.), reservist credit (hr801-116), beauty tip credit
+  (hr1349-116). Close precedents: employer training grants (Customized Training Flexibility Act,
+  New Skills for New Jobs Act - Yes), hours of service (s1915-112 - Yes), NLRA (EFCA - Yes),
+  CNMI and territory bills (No), retirement savings packages (RESA/SECURE - No), Stop Wall Street
+  Looting (broad private-equity bill with an employee-pay-in-bankruptcy provision - No, as broad
+  bills with a different purpose are in the main sample).
+
+F. OUTSIDE THE 54 - other new bills (never manually reviewed) that are the same bill as one of the 54
+  s3126-115   RIME Act (2018)               neither model relevant; same bill as s856-116/hr4877-116 (Yes)
+  hr1557-116  No Bonuses in Bankruptcy 2019 neither model relevant; same bill as hr6912-115
+  hr1084-116  Family Savings Act of 2019    both models relevant; companion of hr6757-115 (No)
+
+OUTCOME (PI, 12.23.26): all recommendations in A and D applied by the PI in the manual file; hr3882-116
+kept 4o-No. The three bills in F were added as a separate tab, "additional 3 bills", in
+manual_review_incremental_4o_opus_with_dates_AS_AR_12.23.26_final.xlsx with their final decision
+(PI: no further manual review - the decision follows the reviewed version): s3126-115 Relevant,
+hr1557-116 Relevant, hr1084-116 Not relevant. The "Manual Review" sheet was not changed.
