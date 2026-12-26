@@ -67,7 +67,7 @@ wage content.
    `topic_consistency_flags.csv`.
 
 7. **Produce four deliverables:**
-   - `assign_topic_incremental.R` — reproducible R script recording all
+   - `4_assign_topic_incremental.R` — reproducible R script recording all
      assignments as named character vectors; includes topic_reason vector,
      programmatic flags generation, and historical consistency check.
    - `topic_assignment_notes.txt` — methodology, borderline decisions,
@@ -84,4 +84,4 @@ wage content.
 - Do not proceed to tightening/loosening classification.
 - Do not commit or push changes.
 - `topic_basis` value: `"assigned by Claude from CRS summary, 2026-12-24
-  (lists in assign_topic_incremental.R; reasoning in topic_assignment_notes.txt)"`
+  (lists in 4_assign_topic_incremental.R; reasoning in topic_assignment_notes.txt)"`

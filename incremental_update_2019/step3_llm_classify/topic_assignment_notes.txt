@@ -5,7 +5,7 @@ and none-related bills are all retained in the output).
 
 This file records the methodology, borderline decisions, applicable original
 precedents, and consistency checks.  The authoritative assignment lists are
-claude_healthcare and claude_pension in assign_topic_incremental.R.
+claude_healthcare and claude_pension in 4_assign_topic_incremental.R.
 
 ===========================================================================
 I. METHODOLOGY
@@ -251,7 +251,7 @@ None-related pairs/groups:
 IV. CROSS-SAMPLE CONSISTENCY CHECK (original sample)
 ===========================================================================
 
-Programmatic check implemented in assign_topic_incremental.R (Section 6).
+Programmatic check implemented in 4_assign_topic_incremental.R (Section 6).
 The script uses 1_links.csv to compare retained bills with one another and
 with original bills that have a topic in 4_all_bills_scope_status.csv.
 Only the two reviewed CARE Act links below are treated as title collisions.
@@ -338,7 +338,7 @@ when the model's classification was not captured (e.g., the bill was added via
 the "additional 3 bills" tab in the final workbook, or the model did not assign
 a topic category).  Blank labels are treated as NA and do not generate flags.
 
-Counts (computed programmatically in assign_topic_incremental.R):
+Counts (computed programmatically in 4_assign_topic_incremental.R):
   bill_category_qwen blank:  0 bills
   bill_category_4o blank:   21 bills
   bill_category_opus blank:  8 bills

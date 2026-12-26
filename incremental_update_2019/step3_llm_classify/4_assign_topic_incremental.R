@@ -1,5 +1,5 @@
 # =============================================================================
-# assign_topic_incremental.R
+# 4_assign_topic_incremental.R
 # Topic assignment for the 191 incremental-update bills (2019 coverage gap)
 # Revised 2026-12-26 to fix execution errors, add topic_reason column, make
 # flags fully reproducible, and implement programmatic historical check.
@@ -497,7 +497,7 @@ joined[, topic := fcase(
 )]
 
 joined[, topic_basis :=
-  "assigned by Claude from CRS summary, 2026-12-24 (lists in assign_topic_incremental.R; reasoning in topic_assignment_notes.txt)"]
+  "assigned by Claude from CRS summary, 2026-12-24 (lists in 4_assign_topic_incremental.R; reasoning in topic_assignment_notes.txt)"]
 
 stopifnot(!anyDuplicated(names(topic_reason)), setequal(names(topic_reason), joined$bill_id))
 joined[, topic_reason := topic_reason[bill_id]]

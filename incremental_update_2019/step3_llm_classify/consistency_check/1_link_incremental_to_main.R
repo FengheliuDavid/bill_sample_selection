@@ -32,8 +32,11 @@
 #                               title + summary) and their calls - precedents to read, not links
 
 suppressWarnings(suppressMessages({ library(data.table); library(Matrix); library(readxl) }))
-root <- "C:/Users/SCHERF/Dropbox/Legislator_PACs_AR_AS_TN/x__Code/Step_0_bill_sample_selection"
-out  <- file.path(root, "incremental_update_2019/step3_llm_classify/consistency_check")
+# Resolve the project from this script. For interactive use, start in consistency_check/.
+script_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_arg)) dirname(sub("^--file=", "", script_arg[1])) else getwd()
+out <- normalizePath(script_dir, mustWork = TRUE)
+root <- normalizePath(file.path(out, "..", "..", ".."), mustWork = TRUE)
 
 norm <- function(x) {
   x <- tolower(ifelse(is.na(x), "", x))

@@ -74,7 +74,26 @@ advance to Step 3, including those labeled healthcare or pension.
 
 # Step 3 — Decide which bills belong in the sample
 
-[compare_incremental.py](step3_llm_classify/compare_incremental.py) matched the
+Run these commands from `step3_llm_classify/`. To reproduce the completed
+sample from the saved comparison CSV and final review workbook, start at
+**3** if `consistency_check/1_links.csv` is already present. Otherwise
+rebuild the links first using the review command below.
+
+| Order | Command | Result |
+|---|---|---|
+| 1 | `python 1_compare_incremental.py` | Local estimate only. Add `--run` to submit paid requests for missing classifications and produce the comparison CSV and review workbook. |
+| 2 | `python 2_add_introduction_dates.py` | Dated workbook for manual review |
+| Review | `Rscript consistency_check/1_link_incremental_to_main.R` | After reviewers record the 54 decisions in the final workbook, check related bills and resolve exceptions before compiling. |
+| 3 | `python 3_compile_relevance.py` | Apply the final decisions and retain 191 bills |
+| 4 | `Rscript 4_assign_topic_incremental.R` | Rebuild topics and check linked bills |
+
+The [consistency check](step3_llm_classify/consistency_check/1_link_incremental_to_main.R)
+uses `data.table`, `Matrix` and `readxl`. Its [findings](step3_llm_classify/consistency_check/1_findings_12.23.26.txt)
+explain the three additional decisions in the final workbook.
+
+## Compare model decisions
+
+[1_compare_incremental.py](step3_llm_classify/1_compare_incremental.py) matched the
 241 bills flagged by Qwen (`category_ids = 1`) to Step 1 inputs by `bill_id`.
 GPT-4o and Claude Opus 4.6 independently assessed relevance using the original
 prompt, titles, policy areas, subjects and full CRS summaries.
@@ -93,15 +112,15 @@ All classifications are in `step3_llm_classify/OUTPUT/compare_incremental_4o_opu
 
 ## Prepare the dated review workbook
 
-From `step3_llm_classify/`, run `python add_introduction_dates.py` with
-`openpyxl` installed. The [script](step3_llm_classify/add_introduction_dates.py)
+From `step3_llm_classify/`, run `python 2_add_introduction_dates.py` with
+`openpyxl` installed. The [script](step3_llm_classify/2_add_introduction_dates.py)
 matches Step 1 introduction dates by bill ID and checks them against the
 comparison CSV. It adds `introduced_at` after `bill_id` in a separate copy,
 preserving the original workbook. This step makes no API calls.
 
 ## Final relevance decisions
 
-Run [compile_relevance.py](step3_llm_classify/compile_relevance.py) from
+Run [3_compile_relevance.py](step3_llm_classify/3_compile_relevance.py) from
 `step3_llm_classify/` to apply the final workbook
 `manual_review/manual_review_incremental_4o_opus_with_dates_AS_AR_12.23.26_final.xlsx`.
 
@@ -126,8 +145,8 @@ All three groups remain in the sample.
 | `pension-related` | 28 |
 | **Total** | **191** |
 
-From `step3_llm_classify/`, run `Rscript assign_topic_incremental.R` with
-`data.table` installed. The [script](step3_llm_classify/assign_topic_incremental.R)
+From `step3_llm_classify/`, run `Rscript 4_assign_topic_incremental.R` with
+`data.table` installed. The [script](step3_llm_classify/4_assign_topic_incremental.R)
 rebuilds the saved decisions without calling an API. It uses the relevance
 CSV, Step 0 summaries, `consistency_check/1_links.csv` and the original
 `4_all_bills_scope_status.csv`.
