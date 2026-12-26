@@ -3,11 +3,9 @@
 **Step 3 is complete.** Alexa and Aneesh finished the relevance review on
 December 23, 2026. Of 241 candidates, 191 were retained and 50 excluded.
 
-
 ## Why we updated the sample
 
-Alexa
-asked us to revisit the bill sample because the original data pull left large
+Alexa asked us to revisit the bill sample because the original data pull left large
 gaps near the end of the study period, especially in 2018 and 2019.
 
 The original pull missed bills in two ways. First, our archived database
@@ -101,7 +99,7 @@ matches Step 1 introduction dates by bill ID and checks them against the
 comparison CSV. It adds `introduced_at` after `bill_id` in a separate copy,
 preserving the original workbook. This step makes no API calls.
 
-## Final decisions
+## Final relevance decisions
 
 Run [compile_relevance.py](step3_llm_classify/compile_relevance.py) from
 `step3_llm_classify/` to apply the final workbook
@@ -114,3 +112,33 @@ Run [compile_relevance.py](step3_llm_classify/compile_relevance.py) from
 
 `OUTPUT/incremental_relevance_audit.csv` records all 241 decisions.
 `OUTPUT/incremental_relevant_bills.csv` contains the 191 retained bills.
+
+## Topic assignment
+
+Claude read the CRS summaries of the 191 retained bills and applied the
+[original topic definitions](../step3_llm_classify/OUTPUT/4_scoped_in_bills/4_compile_scoped_in_bills.R).
+All three groups remain in the sample.
+
+| Topic | Bills |
+|---|---:|
+| `none-related` (other labor issues) | 124 |
+| `healthcare-related` | 39 |
+| `pension-related` | 28 |
+| **Total** | **191** |
+
+From `step3_llm_classify/`, run `Rscript assign_topic_incremental.R` with
+`data.table` installed. The [script](step3_llm_classify/assign_topic_incremental.R)
+rebuilds the saved decisions without calling an API. It uses the relevance
+CSV, Step 0 summaries, `consistency_check/1_links.csv` and the original
+`4_all_bills_scope_status.csv`.
+
+- `OUTPUT/incremental_relevant_bills_with_topic.csv` adds the topic, its
+  source and a bill-specific explanation to each retained bill.
+- `OUTPUT/topic_consistency_flags.csv` records two model disagreements and
+  two judgment calls. None changed the relevance decisions.
+
+Of 94 bills linked to original bills with topics, 59 had a link to an
+originally scoped-in bill. Two CARE Act links shared a short title across
+different subjects. All other historical comparisons and all 144 links
+within the update agreed. See the [decision notes](step3_llm_classify/topic_assignment_notes.txt)
+and [reconstructed instructions](step3_llm_classify/topic_assignment_prompt.md).

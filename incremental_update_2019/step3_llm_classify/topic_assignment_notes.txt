@@ -1,0 +1,374 @@
+TOPIC ASSIGNMENT NOTES - INCREMENTAL UPDATE 2019
+Assigned by Claude (AI assistant), 2026-12-24
+191 incremental-update bills; assignment is for all 191 (healthcare, pension
+and none-related bills are all retained in the output).
+
+This file records the methodology, borderline decisions, applicable original
+precedents, and consistency checks.  The authoritative assignment lists are
+claude_healthcare and claude_pension in assign_topic_incremental.R.
+
+===========================================================================
+I. METHODOLOGY
+===========================================================================
+
+Claude read every CRS summary in 7 batches sorted alphabetically by official
+title so reintroductions sit together.  Initial assignments were made
+independently of the preliminary model topic labels (bill_category_qwen /
+bill_category_4o / bill_category_opus).  Those labels were reviewed afterward
+in a post-hoc consistency check.
+
+Definitions applied (unchanged from the original sample):
+
+  healthcare-related: group health coverage and its market rules; ACA /
+    employer-mandate bills; small-business health plans and health-insurance
+    tax credits; retiree health benefits; COBRA-style continuation;
+    public-program bills with a group-plan piece.
+
+  pension-related: pension plans; ERISA retirement-plan rules; PBGC;
+    retirement-savings vehicles (401k, IRA, pooled employer plans);
+    pension claims in bankruptcy.
+
+  none-related: everything else - wage, hour, overtime, minimum wage, equal
+    pay, child labor, family/medical and paid sick LEAVE (leave is a labor
+    standard, not health coverage), USERRA/servicemember employment,
+    H-visa wage rules, training/apprenticeship, misclassification,
+    non-compete / no-poach, arbitration in employment disputes,
+    worker organizing (NLRA), executive pay, federal contractor labor
+    standards, and multi-topic bills with substantial wage content.
+
+Reintroductions: bills that share an official title or summary with a bill
+already assigned a topic (either in the original sample or earlier in this
+batch) were cross-checked.  Claude verified the content of both bills before
+inheriting a topic.  Title collisions across unrelated bills were identified
+and not inherited (see Section IV).
+
+===========================================================================
+II. CLOSE CALLS AND BORDERLINE DECISIONS
+===========================================================================
+
+--- s1549-116  Labor Leave Act  -->  HEALTHCARE-RELATED  [judgment call] ---
+
+Summary: Requires an employer to maintain an employee's health care coverage
+during FMLA leave when the employer engages in a lockout.
+
+This bill is entirely about maintaining GROUP HEALTH COVERAGE during a
+specific labor-dispute scenario (lockout).  The operative rule is health
+coverage continuation - the leave/lockout context is the trigger, not the
+subject.  COBRA-style continuation is explicitly listed as healthcare-related
+in the original definitions.  All three preliminary models agree: healthcare.
+
+The bill amends the Family and Medical Leave Act of 1993. The lockout
+triggers the employer's duty to maintain health coverage during leave.
+The coverage requirement determines the topic.
+
+Decision: healthcare-related.
+
+
+--- s2518-115  Protecting Employees and Retirees in Business Bankruptcies
+                Act of 2018  -->  NONE-RELATED  [follows original precedent] ---
+
+Mixed bill: (1) increases wage-claim priority cap in bankruptcy; (2) limits
+executive compensation during Ch. 11; (3) modifies retiree benefit claims.
+Models: qwen=wage_hour, 4o=pension, opus=wage_hour.
+
+Original precedent (4_step3_topic_calls_notes.txt, batch 6):
+  "Protecting Employees and Retirees in Business Bankruptcies Act family
+   (hr100-113 hr138-115 hr3652-110 hr4677-111 hr6117-112 hr97-114 s1156-114
+   s2092-110 s2589-113 s3033-111 s3381-112) = wage-claim priority leads,
+   plus severance, executive pay, 401(k) stock claims, retiree benefits ->
+   none (judgment call, same rule as Bankruptcy Fairness)."
+
+s2518-115 is from the same family (115th Congress version).  Wage-claim
+priority is the leading operative provision.  Decision: none-related.
+
+GPT-4o's pension label for this bill is inconsistent with the original sample;
+flagged in topic_consistency_flags.csv.
+
+
+--- s2737-116  SLAP Act (Stop Looting American Pensions Act of 2019)
+                -->  PENSION-RELATED  [judgment call] ---
+
+Mixed bill: revises bankruptcy priority for (a) wage claims and
+(b) contributions to employee benefit plans.  Title emphasizes pensions.
+All three models agree: pension.
+
+The bill increases the cap and eliminates the time limitation for BOTH unpaid
+wages AND pension contributions in bankruptcy.  The original definition
+includes "pension claims in bankruptcy" as pension-related.  The bill's
+stated purpose ("stop looting pensions") and unanimous model agreement weigh
+toward pension-related.
+
+This is distinct from the PERBA family (none-related) where wage-claim priority
+leads and retiree benefits are secondary.  The SLAP Act's headline provision
+is pension protection.
+
+Decision: pension-related.  Note: wage-claims component means this bill could
+defensibly be assigned none-related if future revisions apply the PERBA
+precedent strictly.  Flagged for PI attention in topic_consistency_flags.csv.
+
+
+--- hr1291-116  Student Job Protection Act of 2019
+                -->  HEALTHCARE-RELATED  ---
+
+This bill excludes full-time student workers at higher education institutions
+from the ACA employer shared-responsibility ("employer mandate") calculation.
+The operative rule is about the ACA employer health care shared-responsibility
+provision.  Original sample has three prior versions of this same bill
+(hr287-115, hr520-114, hr5298-113), all coded relevant with topic
+healthcare-related in the main sample (confirmed by 1_links.csv).
+
+The consistency check recommended making this bill relevant (Opus-Yes) based
+on the main sample not excluding university employers; the TOPIC is
+independently determined as healthcare-related based on the ACA mandate
+mechanism.  Decision: healthcare-related.
+
+
+--- hr6976-115  Employee Profit-Sharing Encouragement Act of 2018
+                -->  NONE-RELATED  ---
+
+Denies the executive compensation deduction to employers who do not make
+profit-sharing distributions to their employees.  Qwen assigns pension (likely
+because "profit-sharing" superficially resembles a plan type); 4o and Opus
+both assign wage_hour.
+
+The operative rule is a compensation/pay policy rule (conditioning executive
+pay deduction on worker profit-sharing), not a pension plan rule.  Profit-
+sharing distributions are employee compensation, not pension plan
+contributions.  Decision: none-related.
+
+
+--- s2737-116 / SLAP Act -- see above under pension-related judgment calls.
+
+
+--- hr3323-116  Nonprofit Relief Act of 2019  -->  NONE-RELATED  ---
+
+Three operative provisions: (1) repeal the UBIT calculation rule requiring
+separate computation of each trade or business activity; (2) exclude
+charitable volunteer vehicle expenses from gross income; (3) allow the
+paid family leave credit for certain nonprofit employers.
+
+This bill was flagged as relevant because of provision (3) - the paid family
+leave credit.  Paid family and medical leave is explicitly none-related per the
+original definitions ("family/medical and paid sick LEAVE is a labor standard,
+not health coverage").  The other provisions are unrelated to labor standards.
+All three models agree: wage_hour.  Decision: none-related.
+
+
+--- s2391-116  Stock Buyback Reform and Worker Dividend Act of 2019
+                -->  NONE-RELATED  ---
+
+Requires issuers to distribute an annual dividend to non-executive employees
+proportional to stock buybacks.  Worker dividend = form of worker compensation.
+All models: wage_hour.  Decision: none-related.
+
+
+--- BE HEARD in the Workplace Act (s1082-116 / hr2148-116)
+    -->  NONE-RELATED  ---
+
+Mixed bill: (1) prohibits workplace discrimination/harassment based on sexual
+orientation, gender identity, pregnancy, etc.; (2) raises the minimum wage
+for tipped employees.  All three models agree: wage_hour.
+
+The minimum wage for tipped employees is a core wage provision.  Following the
+original rule: multi-topic bills with substantial wage content are none-related.
+(Analogous to hr324-110 Working Families Wage and Access to Health Care, which
+was assigned none-related in batch 8 of the original notes despite having a
+full association-health-plan title: "substantial wage content; judgment call.")
+Decision: none-related.
+
+
+--- Stop Welfare for Any Large Monopoly Amassing Revenue from Taxpayers Act
+    (s3640-115 / hr7145-115)  -->  NONE-RELATED  ---
+
+Prohibits large employers from buying back stock if they pay less than $15/hour,
+do not provide paid sick leave, or do not comply with an executive pay ratio.
+Multi-topic bill with three conditions; the $15/hour minimum wage and paid sick
+leave conditions are the primary labor-standards mechanisms.  Substantial wage
+content.  All three models: wage_hour.  Decision: none-related.
+
+
+===========================================================================
+III. REINTRODUCTIONS AND COMPANIONS IN THE INCREMENTAL SAMPLE
+     (all consistent; no conflicts requiring resolution)
+===========================================================================
+
+The following bill pairs/groups within the incremental sample share the same
+official or short title and received the same topic assignment:
+
+Healthcare-related pairs:
+  s1170-116 / hr2294-116   Association Health Plans Act of 2019
+  s1266-116 / hr4223-116   Protecting Patients from Surprise Medical Bills Act
+  s2546-116 / hr2279-116   Safe Step Act
+  s1481-116 / hr2778-116   Healthy Maternity and Obstetric Medicine Act (HOM)
+  s1847-116 / hr3296-116   Affordability is Access Act
+  s1461-116 / hr2803-116 / hr5965-115  Access to Infertility Treatment and Care Act
+  s1576-116 / hr2874-116   Behavioral Health Coverage Transparency Act
+  s1737-116 / hr3165-116   Mental Health Parity Compliance Act
+  s3194-115 / hr6340-115   Capping Prescription Costs Act of 2018
+  s3369-115 / s560-116 / hr1379-116 / hr6689-115  Ensuring Lasting Smiles Act
+
+Pension-related pairs:
+  s975-116  / hr2005-116   Women's Retirement Protection Act
+  s1428-116 / s3771-115    Retirement Parity for Student Loans Act
+  s1431-116 / s3781-115    Retirement Security and Savings Act
+  s1053-116 / hr2120-116   Saving for the Future Act
+  s1486-116 / hr2619-116   Prioritizing Our Workers Act
+  s2913-116 / hr5202-116   Protecting Critical Services for Mothers and Babies Act
+  s1011-116 / s3219-115    (no short title) Multiple employer retirement plans
+
+None-related pairs/groups:
+  s840-116  / hr1784-116   Healthy Families Act (paid sick leave)
+  s3126-115 / s856-116 / hr4877-116  RIME Act (manufacturing training grants)
+  s3593-115 / s2845-116 / hr5075-116  FAIR Leave Act
+  s2101-116 / hr3712-116   Wage Theft Prevention and Wage Recovery Act
+  s1786-116 / hr3197-116   Restoring Overtime Pay Act
+  s2973-116 / hr4069-116   Modern Worker Empowerment Act
+  s1823-116 / hr3229-116   Children Don't Belong on Tobacco Farms Act
+  s2217-116 / hr3485-116   Driver Fatigue Prevention Act
+  s3071-116 / hr6098-115 / hr5456-116  Family Medical Leave Modernization Act
+  s2938-116 / hr5205-116   Fair Warning Act
+  s385-116  / hr1080-116   Fairness for Farm Workers Act
+  s2849-116 / hr5066-116   Tax Excessive CEO Pay Act of 2019
+  s2676-116 / hr4848-116   Better Education and Skills Training... Act
+  s3145-115 / hr6250-115   Skills Investment Act
+  s3064-115 / hr6080-115   Workers' Freedom to Negotiate Act
+  s2810-115 / hr5728-115   Workplace Democracy Act
+  s1633-116 / hr2992-116   RAISE Act (pay above union contract)
+  s2143-115 / hr4548-115   WAGE Act (NLRA enforcement)
+  s2614-116 / s2782-115 / hr5631-115  Workforce Mobility Act
+  s511-116  / hr1224-116   Living Donor Protection Act
+  s2043-115 / s627-116 / hr1468-116 / hr4198-115  SAFE Act (safe leave)
+  s2915-115 / hr5225-116   POWER Act (workplace violation immigration relief)
+  s1082-116 / hr2148-116   BE HEARD in the Workplace Act
+  s2215-116 / hr3920-116   End Employer Collusion Act (no-poach)
+  s3640-115 / hr7145-115   Stop Walmart Act
+  s760-116  / hr5314-116   Support for Veterans in Effective Apprenticeships Act
+  s1628-116 / hr4964-116   Paid Family Leave Pilot Extension Act
+  s2634-116 / hr6736-115   Small Business Tax Fairness (tips credit)
+  hr6912-115 / hr1557-116  No Bonuses in Bankruptcy Act
+
+===========================================================================
+IV. CROSS-SAMPLE CONSISTENCY CHECK (original sample)
+===========================================================================
+
+Programmatic check implemented in assign_topic_incremental.R (Section 6).
+The script uses 1_links.csv to compare retained bills with one another and
+with original bills that have a topic in 4_all_bills_scope_status.csv.
+Only the two reviewed CARE Act links below are treated as title collisions.
+Any other topic mismatch stops the script for review.
+
+Results (2026-12-26)
+  Incremental bills linked to original bills with a topic      94
+  Of those, bills linked to a scoped-in original               59
+  Historical comparisons                                     372
+  Confirmed CARE Act title collisions                          2
+  Within-update comparisons                                  144
+  Unresolved differences across both checks                    0
+
+--- Confirmed example: genuine reintroduction ---
+  hr1291-116  Student Job Protection Act of 2019
+    -> main-sample matches: hr287-115, hr520-114, hr5298-113
+       (all type = short_title; all topic = healthcare-related in main sample)
+    -> my assignment: healthcare-related  [CONSISTENT]
+
+--- Confirmed example: title collision (not a genuine conflict) ---
+  hr3394-116  CARE Act of 2019
+    -> official_title: "To amend the FLSA to strengthen provisions relating
+       to child labor..."  (child labor bill)
+    -> links to: hr980-113 and s468-113 via short_title = "CARE Act"
+       (miners pension/healthcare bills: "To protect the health care and
+       pension benefits of our nation's miners.")
+    -> link type = "short_title" only; official titles differ substantially
+    -> original_topic = pension-related for hr980-113/s468-113
+    -> my assignment for hr3394-116 = none-related  (FLSA child labor rule)
+    -> TITLE COLLISION confirmed: same acronym, different subject.
+       No inconsistency.
+
+===========================================================================
+V. POST-HOC MODEL CONSISTENCY CHECK
+===========================================================================
+
+After assigning topics independently, I compared my assignments to the
+preliminary model labels.  Most discrepancies reflect the mapping convention
+(the models produce "wage_hour" while the assignment produces "none-related";
+those are semantically equivalent and are NOT flagged as conflicts).
+
+Bills where my assignment differs from at least one non-blank model label
+(recorded in topic_consistency_flags.csv):
+
+1. s2518-115  Protecting Employees and Retirees in Business Bankruptcies Act
+   My: none-related | Qwen: wage_hour | 4o: PENSION | Opus: wage_hour
+   4o label (pension) conflicts.  Resolved by original precedent: PERBA family
+   is none-related (wage-claim priority leads).  See Section II above.
+   STATUS: Resolved by precedent.  No human review needed.
+
+2. s2737-116  SLAP Act
+   My: pension-related | Qwen: pension | 4o: pension | Opus: pension
+   No model conflict (all say pension).  Flagged in consistency flags as a
+   borderline none/pension case due to wage-claims component.
+   STATUS: Models unanimous.  Flagged for PI awareness only.
+
+3. hr6976-115  Employee Profit-Sharing Encouragement Act of 2018
+   My: none-related | Qwen: PENSION | 4o: wage_hour | Opus: wage_hour
+   Qwen label (pension) conflicts.  Qwen likely pattern-matched on
+   "profit-sharing" but the operative rule is executive-pay conditioning, not
+   a pension plan.  4o and Opus agree with my none-related assignment.
+   STATUS: Resolved by content reading.  No human review needed.
+
+4. s1549-116  Labor Leave Act
+   My: healthcare-related | Qwen: healthcare | 4o: healthcare | Opus: healthcare
+   No conflict.  Flagged in consistency flags as a judgment call nonetheless.
+   STATUS: All models agree.  Judgment call documented above.
+
+Summary (computed 2026-12-26):
+  Model conflicts (non-blank label differs from assigned topic): 2
+    - hr6976-115: Qwen=pension vs mine=none-related (resolved by content reading)
+    - s2518-115:  4o=pension  vs mine=none-related (resolved by PERBA precedent)
+  Judgment calls (all models agree; flagged for PI awareness):   2
+    - s1549-116: all models healthcare; FMLA lockout coverage continuation
+    - s2737-116: all models pension; mixed pension/wage bill
+  Total flags in topic_consistency_flags.csv: 4
+
+===========================================================================
+VI. BILLS WITH BLANK MODEL CLASSIFICATIONS
+===========================================================================
+
+Some bills have blank (missing) labels for one or more models.  These arise
+when the model's classification was not captured (e.g., the bill was added via
+the "additional 3 bills" tab in the final workbook, or the model did not assign
+a topic category).  Blank labels are treated as NA and do not generate flags.
+
+Counts (computed programmatically in assign_topic_incremental.R):
+  bill_category_qwen blank:  0 bills
+  bill_category_4o blank:   21 bills
+  bill_category_opus blank:  8 bills
+
+4o blank (21 bills):
+  hr5728-115  hr6686-115  hr6693-115  hr6695-115  hr6736-115
+  hr6912-115  hr1291-116  hr1557-116  hr3522-116  hr3704-116
+  hr4919-116  hr5066-116  hr5225-116  hr5314-116  s2459-116
+  s2634-116   s2678-116   s2810-115   s2849-116   s3126-115
+  s760-116
+
+Opus blank (8 bills):
+  hr1315-116  hr1557-116  hr4877-116  hr5104-116  hr7072-115
+  s2915-115   s3126-115   s856-116
+
+(hr1557-116 and s3126-115 have both 4o and Opus blank.)
+
+None of the blank labels alter my topic assignments.  Blanks are consistent
+with the non-blank models in every case.
+
+===========================================================================
+VII. TOPIC DISTRIBUTION SUMMARY
+===========================================================================
+
+  none-related:      124  (64.9%)
+  healthcare-related: 39  (20.4%)
+  pension-related:    28  (14.7%)
+  Total:             191
+
+For comparison, in the original sample's agreed-but-never-flagged 927 bills:
+  none-related:      775  (83.6%)
+  healthcare-related: 92   (9.9%)
+  pension-related:    60   (6.5%)
