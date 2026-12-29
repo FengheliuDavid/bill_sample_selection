@@ -1,0 +1,5 @@
+/INPUT/*.zip
+/INPUT/*.tmp
+/INPUT/tokenizer/
+/OUTPUT/
+__pycache__/
