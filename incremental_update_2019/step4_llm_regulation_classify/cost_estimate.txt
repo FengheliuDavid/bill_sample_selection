@@ -1,0 +1,6 @@
+Bills: 1162. Full texts shortened at 60,000 characters: 193
+Estimated input tokens: GPT-4o 7,268,500, Opus 4.6 8,278,297 (historical ratio)
+USD per million input/output tokens: GPT 2.50/10, Opus 5/25.
+One pass, no discounts, retries or taxes. Opus token counts are approximate.
+Historical output average (221,220 and 413,659 output tokens): GPT $20.38, Opus $51.73, total $72.12
+Both outputs at 1,000 tokens (1,162,000 and 1,162,000 output tokens): GPT $29.79, Opus $70.44, total $100.23

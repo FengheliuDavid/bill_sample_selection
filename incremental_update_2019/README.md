@@ -1,7 +1,8 @@
 # Step 0 — Audit bill coverage through 2019
 
-**Step 3 is complete.** Alexa and Aneesh finished the relevance review on
-December 23, 2026. Of 241 candidates, 191 were retained and 50 excluded.
+**Step 4 model coding is complete.** Alexa and Aneesh have 120 direction
+disagreements to reconcile in the [manual review workbook](step4_llm_regulation_classify/OUTPUT/regulation_direction_full_manual_review.xlsx).
+One additional bill, `hr460-113`, needs a separate relevance check.
 
 ## Why we updated the sample
 
@@ -120,6 +121,9 @@ preserving the original workbook. This step makes no API calls.
 
 ## Final relevance decisions
 
+Alexa and Aneesh finished the relevance review on December 23, 2026.
+They retained 191 of the 241 candidates and excluded 50.
+
 Run [3_compile_relevance.py](step3_llm_classify/3_compile_relevance.py) from
 `step3_llm_classify/` to apply the final workbook
 `manual_review/manual_review_incremental_4o_opus_with_dates_AS_AR_12.23.26_final.xlsx`.
@@ -161,3 +165,45 @@ originally scoped-in bill. Two CARE Act links shared a short title across
 different subjects. All other historical comparisons and all 144 links
 within the update agreed. See the [decision notes](step3_llm_classify/topic_assignment_notes.txt)
 and [reconstructed instructions](step3_llm_classify/topic_assignment_prompt.md).
+
+# Step 4 — Classify whether bills tighten or loosen regulation
+
+We combined the 191 bills retained in Step 3 with 971 previously excluded
+healthcare and pension bills. None overlap the 1,132 bills already classified
+in the original run.
+
+| Source | Bills | Models agreed | Manual review |
+|---|---:|---:|---:|
+| Restored healthcare and pension bills | 971 | 869 | 102 |
+| Newly identified bills through 2019 | 191 | 173 | 18 |
+| **Total** | **1,162** | **1,042** | **120** |
+
+## Prepare the inputs and classify each bill
+
+1. [`1_select_bills.py`](step4_llm_regulation_classify/1_select_bills.py) restored
+   608 healthcare and 363 pension bills. Of these, 263 passed relevance
+   review but failed the topic screen. For the other 708, the team inferred
+   the reason for exclusion from the review memo's topic labels. The
+   [bill list](step4_llm_regulation_classify/INPUT/bills.csv) distinguishes these groups.
+2. [`2_prepare_texts.py`](step4_llm_regulation_classify/2_prepare_texts.py) recovered
+   1,123 full texts locally and downloaded 39 from GovInfo. The
+   [coverage report](step4_llm_regulation_classify/INPUT/coverage.csv) records
+   text versions and flags two summaries that only reference another bill.
+3. [`3_classify_direction.py`](step4_llm_regulation_classify/3_classify_direction.py)
+   used GPT-4o and Claude Opus 4.6 independently with the
+   [original prompt](step4_llm_regulation_classify/INPUT/tighten_loosen_prompt_9.29.26.md),
+   official title, CRS summary and up to 60,000 characters of legislative text.
+   The [Step 4 README](step4_llm_regulation_classify/README.md) covers
+   reproduction, text exceptions and the estimated $72.96 run cost.
+
+## Results and manual review
+
+The [full results CSV](step4_llm_regulation_classify/OUTPUT/regulation_direction_full_4o_opus.csv)
+contains both models' decisions and explanations. They agreed on 825 bills
+that tighten regulation, 209 that loosen it and seven with ambiguous effects.
+Both questioned the relevance of `hr460-113` (Patients' Access to Treatments
+Act of 2013). Because both coded it `-9`, review it separately in the CSV.
+
+For the 120 disagreements, record the reconciled direction in
+`manual_decision` in the [review workbook](step4_llm_regulation_classify/OUTPUT/regulation_direction_full_manual_review.xlsx),
+following the original sample procedure. These decisions are still pending.
